@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
 
       - name: Extract Version
         run: |
@@ -21,7 +21,7 @@ jobs:
           Add-Content $env:GITHUB_STEP_SUMMARY "### Version: $ver"
 
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v3
+        uses: microsoft/setup-msbuild@v3.0.0
 
       - name: Restore
         run: msbuild LibreHardwareMonitorAfterburnerPlugin.csproj -t:Restore -p:Configuration=Release
@@ -30,7 +30,7 @@ jobs:
         run: msbuild LibreHardwareMonitorAfterburnerPlugin.csproj -t:Build -p:Configuration=Release -p:Version=$env:VERSION
 
       - name: Create Release Draft
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           name: ${{ github.run_name }}
           files: bin/Release/net48/win-x86/LibreHardwareMonitor.dll
