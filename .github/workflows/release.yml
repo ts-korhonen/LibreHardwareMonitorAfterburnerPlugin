@@ -21,7 +21,7 @@ jobs:
           Add-Content $env:GITHUB_STEP_SUMMARY "### Version: $ver"
 
       - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v3.0.0
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57
 
       - name: Restore
         run: msbuild LibreHardwareMonitorAfterburnerPlugin.csproj -t:Restore -p:Configuration=Release
@@ -30,7 +30,7 @@ jobs:
         run: msbuild LibreHardwareMonitorAfterburnerPlugin.csproj -t:Build -p:Configuration=Release -p:Version=$env:VERSION
 
       - name: Create Release Draft
-        uses: softprops/action-gh-release@v2.6.2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
           name: ${{ github.run_name }}
           files: bin/Release/net48/win-x86/LibreHardwareMonitor.dll
